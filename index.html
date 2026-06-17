@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Coming Soon — Akshay Group of Companies</title>
-<meta name="description" content="A revolutionary Direct Selling & Re-purchase model is coming. Join the future with Akshay Group of Companies."/>
-<meta property="og:title" content="Akshay Group of Companies — Coming Soon"/>
+<title>Coming Soon — Akshay Group of Company</title>
+<meta name="description" content="A revolutionary Direct Selling & Re-purchase model is coming. Join the future with Akshay Group of Company."/>
+<meta property="og:title" content="Akshay Group of Company — Coming Soon"/>
 <meta property="og:description" content="7-level profit sharing, mega rewards, and a transparent digital system. Something big is coming."/>
 <meta name="robots" content="index, follow"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -184,18 +184,117 @@
     pointer-events: none;
   }
   .hero-content { position: relative; z-index: 2; max-width: 820px; }
-  .hero-badge {
-    display: inline-block;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--navy);
-    background: var(--gold);
-    padding: 0.35rem 1rem;
+  /* ── HERO BADGE — premium version ────────────────────── */
+.hero-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 2.4rem;
     border-radius: 50px;
-    margin-bottom: 2rem;
+    margin-bottom: 2.3rem;
+    background: linear-gradient(180deg, rgba(212,168,71,0.14), rgba(212,168,71,0.02)), var(--charcoal);
+    border: 1px solid rgba(212,168,71,0.4);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.08),
+      inset 0 -2px 3px rgba(0,0,0,0.5),
+      0 10px 28px rgba(212,168,71,0.16);
+    isolation: isolate;
+  }
+  .hero-badge-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    letter-spacing: 0.02em;
+    text-transform: none;
+    background: linear-gradient(90deg, var(--gold-light) 0%, var(--off-white) 30%, var(--gold) 55%, var(--gold-light) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerText 5s linear infinite;
+  }
+  .hero-badge::before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 60px;
+    background: radial-gradient(ellipse at center, rgba(212,168,71,0.35), transparent 70%);
+    filter: blur(10px);
+    z-index: -1;
+    animation: haloPulse 3.4s ease-in-out infinite;
+  }
+  .hero-badge-status {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    flex-shrink: 0;
+  }
+  .hero-badge-status::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold-light);
+    animation: statusPing 1.8s cubic-bezier(.4,0,.3,1) infinite;
+  }
+  .hero-badge-text {
+    background: linear-gradient(90deg, var(--gold-light) 0%, var(--off-white) 30%, var(--gold) 55%, var(--gold-light) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerText 5s linear infinite;
+  }
+
+  @keyframes haloPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50%      { opacity: 0.7; transform: scale(1.06); }
+  }
+  @keyframes statusPing {
+    0%   { transform: scale(1); opacity: 0.65; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
+  @keyframes shimmerText {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+  .hero-badge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg,
+      transparent 30%,
+      rgba(255,255,255,0.28) 45%,
+      rgba(255,255,255,0.04) 60%,
+      transparent 75%);
+    transform: translateX(-150%);
+    animation: badgeShine 4.5s ease-in-out infinite;
+  }
+  .hero-badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    flex-shrink: 0;
+    animation: dotPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes badgeShine {
+    0%   { transform: translateX(-150%); }
+    18%  { transform: translateX(150%); }
+    100% { transform: translateX(150%); }
+  }
+  @keyframes badgeBreathe {
+    0%, 100% { box-shadow: 0 4px 18px rgba(212,168,71,0.12); }
+    50%      { box-shadow: 0 10px 30px rgba(212,168,71,0.24); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(240,201,106,0.55); transform: scale(1); }
+    50%      { box-shadow: 0 0 0 6px rgba(240,201,106,0); transform: scale(1.2); }
   }
   .hero-h1 {
     font-family: 'Playfair Display', serif;
@@ -643,7 +742,11 @@
 <section id="hero">
   <div class="sunrise"></div>
   <div class="hero-content">
-    <div class="hero-badge">🌅 Coming Soon</div>
+    <!-- <div class="hero-badge">🌅 Coming Soon</div> -->
+     <div class="hero-badge">
+  <span class="hero-badge-status"></span>
+  <span class="hero-badge-text">Coming Soon</span>
+</div>
     <h1 class="hero-h1">A New Future.<br/><span class="gold">A New Beginning.</span></h1>
     <p class="hero-hindi">एक नया भविष्य, नई शुरुआत</p>
     <p class="hero-sub">A revolutionary Direct Selling & Re-purchase model is arriving — built on transparency, technology, and the belief that your hard work deserves real recognition.</p>
@@ -808,12 +911,12 @@
         <button class="slider-btn slider-next" onclick="nextSlide()" aria-label="Next">&#8594;</button>
       </div>
       <div>
-        <span class="eyebrow">Our Founder</span>
+        <span class="eyebrow">Founder & Director</span>
         <blockquote class="founder-quote">
           "Our goal is to build a community where technology and business work in perfect harmony — and where every person who joins us finds both purpose and prosperity."
         </blockquote>
         <div class="founder-name">Akshay Kumar</div>
-        <div class="founder-title">Founder, Akshay Group of Companies</div>
+        <div class="founder-title">Founder & Director, <br> Akshay Group of Company </br></div>
       </div>
     </div>
   </div>
@@ -847,7 +950,7 @@
       <a href="#" aria-label="YouTube">▶️</a>
     </div>
     <p class="footer-address">📍 Patna, Bihar, India</p>
-    <p class="footer-copy">© 2026 Akshay Group of Companies. All rights reserved.</p>
+    <p class="footer-copy">© 2026 Akshay Group of Company. All rights reserved.</p>
   </div>
 </footer>
 
