@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = matchMedia('(min-width: 961px)');
+  const desktop = matchMedia('(min-width: 1181px)');
   const menu = document.querySelector('#mobile-menu');
   const trigger = document.querySelector('.menu-toggle');
   if (menu && trigger && typeof menu.showModal === 'function') {

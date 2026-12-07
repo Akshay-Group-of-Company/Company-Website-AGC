@@ -69,3 +69,7 @@ Visually reviewed phone Home, phone menu, dark Contact, desktop Home, service ca
 ## Contact email update
 
 Updated the public configuration, both pages' static email links/text and Organization/ContactPoint structured data, setup default, and regression-check expectations to `akshaybabu1661@gmail.com`. The configuration script has a new cache-version query. Static checks and existing receiver/setup tests pass. The existing Google `NOTIFY_EMAIL` property requires the account owner's update; notifications to the new address are not claimed as verified. No new live test inquiry was sent for this change.
+
+## Architectural reference update
+
+Checked Home and Contact in light/dark themes from 320px to 1920px, including 1180px/1280px around the new header breakpoint and 1672px matching the supplied reference width. Verified no horizontal overflow, menu bounds and keyboard behavior, direct contact links, reduced motion and the existing simulated submission/error/retry flows. The 1672px desktop and 320px phone compositions were visually inspected. Responsive WebP artwork is illustrative. No Google receiver code or live Sheet permissions were changed.

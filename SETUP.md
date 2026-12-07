@@ -77,7 +77,7 @@ Restrict the Sheet and script to staff who need lead access. Set a retention per
 
 ## Appearance, navigation and device layouts
 
-The header has a compact native modal menu at widths up to 960px. It supports keyboard focus, Escape, backdrop dismissal, same-page service navigation and focus restoration. Browsers without native dialog support, or with JavaScript disabled, retain visible header links. Direct WhatsApp/email links are available in static HTML as well as enhanced from `site-config.js`.
+The header has a compact native modal menu at widths up to 1180px. It supports keyboard focus, Escape, backdrop dismissal, same-page service navigation and focus restoration. Browsers without native dialog support, or with JavaScript disabled, retain visible header links. Direct WhatsApp/email links are available in static HTML as well as enhanced from `site-config.js`.
 
 The theme button switches between light and dark. On the first visit it follows the device appearance. A manual choice is saved under `akshay-theme` in local storage, shared across pages and synchronized across tabs. Clear that key to follow the device again. If storage is blocked, the toggle still works for the current page. `theme.js` runs before rendering to avoid a flash of the opposite theme.
 
@@ -100,3 +100,13 @@ Shared UI assets use the release query `v=20261207-ux`; the updated contact conf
 ## Updating the existing email notification recipient
 
 The current website email and new-project setup default are `akshaybabu1661@gmail.com`. The already deployed Apps Script stores its recipient separately. In that Google project, open **Project Settings ? Script properties**, change **NOTIFY_EMAIL** to **akshaybabu1661@gmail.com**, and save. The receiver reads this property on each submission. Changing `site-config.js` or re-running `setupInquiries` does not overwrite an existing recipient. The development agent has not changed or verified the live Google property.
+
+## Architectural reference design
+
+`presentation.css` applies the supplied reference's ivory/gold direction to both pages, with a full photographic hero, gold ribbons, larger wordmark, floating opportunity card and service shortcut strip on Home. The native menu opens below 1181px; smaller screens place the architectural image below the main actions. Dark theme, reduced-motion handling and inquiry behavior remain supported. The image is an illustrative architectural concept, not a claim that the pictured buildings are company projects.
+
+The final assets are `images/architecture-hero-v2.webp` (1672px wide, 208,140 bytes) and `images/architecture-hero-v2-mobile.webp` (960px wide, 78,720 bytes), selected with `srcset`/`sizes`. The built-in image generation tool produced the artwork; WebP export and downscaling were used for web delivery. All interface text, ribbons, icons and controls remain native HTML/SVG/CSS.
+
+### Final artwork prompt
+
+Use case: ads-marketing. Asset type: photographic architectural background for the Akshay Group of Company website hero, inspired by an ivory-and-gold luxury business website. Generate an original photorealistic architectural visualization only, NOT a webpage or UI mockup. Wide panoramic landscape composition, approximately 16:9. The RIGHT TWO THIRDS show a sophisticated modern mixed-use business and residential district in India, a prominent mid-rise corner office building with tall blue-grey glass windows, warm ivory stone facade, elegant bronze/gold frames and sunlit interiors, flanked by taller residential buildings receding at far right. Street-level gardens, neat trees and lawns, broad clean pavement along the bottom. A low three-quarter camera angle, highly realistic architecture and glass reflections. Sunset / golden-hour lighting, calm pale blue sky with a soft warm cream glow at left. Main building is on the right around 70% of canvas, with its roof comfortably below the top edge. LEFT THIRD should have very low detail: softly lit pale ivory sky and atmospheric open space, with at most faint distant skyline near the bottom, so large dark website text can be overlaid. Premium, polished, aspirational, believable proportions. No people in foreground. No text, no logos, no company names, no UI, no cards, no buttons, no watermarks, no decorative gold ribbons (those will be added in code).

@@ -73,7 +73,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'}]});
     await sleep(60);assert.equal(await evaluate('document.documentElement.dataset.theme'),'dark');
     console.log('PASS system preference, keyboard toggle, saved choice across pages, manual override of device setting');
-    for(const width of [320,360,390,640,768,960,1024,1440,1920]){
+    for(const width of [320,360,390,640,768,960,1024,1180,1280,1440,1672,1920]){
       await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width<640});
       for(const file of ['index.html','contact.html']){
         await visit('/'+file);
@@ -84,7 +84,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
           assert.equal(await evaluate(`document.querySelectorAll('h1').length`),1);
           const controls=await evaluate(`Array.from(document.querySelectorAll('.desktop-nav a, [data-theme-toggle], .menu-toggle')).filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {label:e.textContent.trim(),left:r.left,right:r.right,height:r.height}})`);
           controls.forEach(r=>{assert.ok(r.left>=0&&r.right<=width,`${file} ${width}px clipped header: ${JSON.stringify(r)}`);assert.ok(r.height>=44,`${file} ${width}px undersized control: ${JSON.stringify(r)}`)});
-          if(width<=960) {
+          if(width<=1180) {
             await evaluate(`document.querySelector('.menu-toggle').focus();document.querySelector('.menu-toggle').click()`);
             await sleep(320);
             assert.equal(await evaluate(`document.querySelector('#mobile-menu').open`),true);
@@ -114,7 +114,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
             assert.equal(await evaluate(`document.querySelector('#submit-inquiry').disabled`),!publicConfig.formEndpoint);
             assert.equal(await evaluate(`getComputedStyle(document.querySelector('.field input')).fontSize`),'16px');
           }
-          if([320,768,1440].includes(width)){
+          if([320,768,1440,1672].includes(width)){
             await sleep(750);
             const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
             fs.writeFileSync(path.join(artifacts,`${file.replace('.html','')}-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
