@@ -77,3 +77,9 @@ Checked Home and Contact in light/dark themes from 320px to 1920px, including 11
 ## Visible business vision redesign
 
 The new business-vision section is rendered as static HTML, without a summary, plus icon or collapsed ancestor. Static and browser checks verify the three model cards, four rewards, visible model/reward/process/rank chapters and five rank stages. Both themes and widths from 320px through 1920px pass the existing responsive/menu/form suite. Phone and desktop vision/rewards screenshots were visually reviewed. Content was retained; no live inquiry or Google receiver change was needed.
+
+## Site-wide typography refinement
+
+Validated Home and Contact at 320, 360, 390, 640, 768, 960, 1024, 1180, 1280, 1440, 1672 and 1920 pixels in both themes. Browser checks confirm the shared Georgia font family, service body copy at least 16px, form controls at 16px, no horizontal overflow, menu focus/closing, reduced motion, visible vision content and existing simulated form success/error/retry behavior. No new live inquiries were sent.
+
+Phone partnership/form/leadership and desktop service/form/footer screenshots were visually reviewed. The social preview PNG was regenerated from the edited vector source. Static SEO/link checks passed; no search ranking or Lighthouse score is claimed.

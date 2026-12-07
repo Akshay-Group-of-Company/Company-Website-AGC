@@ -82,6 +82,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
           const dimensions=await evaluate(`({scroll:document.documentElement.scrollWidth,viewport:innerWidth})`);
           assert.ok(dimensions.scroll<=dimensions.viewport, `${file} ${theme} horizontal overflow at ${width}: ${JSON.stringify(dimensions)}`);
           assert.equal(await evaluate(`document.querySelectorAll('h1').length`),1);
+          assert.ok(await evaluate(`getComputedStyle(document.body).fontFamily.includes('Georgia')`));
+          if(file==='index.html') assert.ok(await evaluate(`parseFloat(getComputedStyle(document.querySelector('.service-card p')).fontSize)>=16`));
           const controls=await evaluate(`Array.from(document.querySelectorAll('.desktop-nav a, [data-theme-toggle], .menu-toggle')).filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {label:e.textContent.trim(),left:r.left,right:r.right,height:r.height}})`);
           controls.forEach(r=>{assert.ok(r.left>=0&&r.right<=width,`${file} ${width}px clipped header: ${JSON.stringify(r)}`);assert.ok(r.height>=44,`${file} ${width}px undersized control: ${JSON.stringify(r)}`)});
           if(width<=1180) {
@@ -140,6 +142,18 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
               fs.writeFileSync(path.join(artifacts,`services-${theme}-${width}.png`),Buffer.from(serviceShot.data,'base64'));
               await evaluate(`window.scrollTo({top:0,behavior:'instant'})`);
             }
+          }
+          if([390,1440].includes(width) && theme==='light') {
+            const targets=file==='index.html'
+              ? ['.process-section','#partners','#founder','#faq','.business-footer']
+              : ['.form-panel'];
+            for(const selector of targets) {
+              await evaluate(`window.scrollTo({top:document.querySelector('${selector}').getBoundingClientRect().top+scrollY-document.querySelector('.site-header').offsetHeight-12,behavior:'instant'})`);
+              await sleep(700);
+              const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+              fs.writeFileSync(path.join(artifacts,`type-${selector.replace(/[.#]/g,'')}-${width}.png`),Buffer.from(shot.data,'base64'));
+            }
+            await evaluate(`window.scrollTo({top:0,behavior:'instant'})`);
           }
         }
         console.log(`PASS ${file} ${width}px, light and dark: no overflow, header touch targets, WhatsApp/email links`);

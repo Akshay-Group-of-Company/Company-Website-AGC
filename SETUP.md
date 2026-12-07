@@ -116,3 +116,11 @@ Use case: ads-marketing. Asset type: photographic architectural background for t
 `#business-vision` is an ordinary labelled section, with no `details`, `summary`, plus button or expand/collapse behavior. Its four visible chapters retain the original business-model, rewards, process and rank content. Model cards, consistent line icons, a navy rewards band, numbered process steps and a responsive rank timeline match the ivory/gold design. Existing `#features`, `#rewards`, `#how` and `#ranks` links remain valid. The FAQ retains its separate native disclosure interaction. Shared styles for the removed business-vision accordion have been deleted.
 
 The shared base and presentation stylesheets use `v=20261207-vision` for this release. The Google form receiver and account settings are unchanged.
+
+## Shared typography and component design
+
+The opening brand statement sets the typography across Home and Contact. `theme.css` defines `--font-display`, `--font-body` and `--font-ui`, using Georgia with a Times New Roman fallback. `presentation.css` applies a common heading, body, label and card scale to the entire site. The Hindi tagline retains a Devanagari-capable font stack. System fonts avoid external font requests.
+
+Services, inquiry steps, partnerships, leadership, the visible business vision, FAQs, footer and Contact now share the ivory/navy/gold treatment, consistent spacing and larger text. Service descriptions are at least 16px, form controls remain 16px, and mobile reward items stack for easier reading. Existing form validation, inquiry parameters and Google receiver settings are unchanged.
+
+The three stylesheets and the social preview image use the `20261207-typography` release query. The social SVG source was restyled and its PNG rendered locally; no new generated photograph was needed.

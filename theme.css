@@ -67,3 +67,15 @@
 
 :root { --navy:#0b1120; --gold:#d4a847; --gold-light:#edc773; --shadow:0 16px 48px #00000020; }
 :root[data-theme="light"] { --shadow:0 16px 48px #26334a0c; }
+
+/* One serif-led type system follows the opening brand statement across the site. */
+:root {
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: Georgia, "Times New Roman", serif;
+  --font-ui: Georgia, "Times New Roman", serif;
+  --type-body: clamp(1rem, 1.15vw, 1.125rem);
+  --type-heading: clamp(2.25rem, 3.8vw, 3.5rem);
+  --type-card: clamp(1.25rem, 1.55vw, 1.5rem);
+  --type-kicker: clamp(.72rem, .8vw, .86rem);
+  --section-space: clamp(64px, 6.5vw, 104px);
+}
