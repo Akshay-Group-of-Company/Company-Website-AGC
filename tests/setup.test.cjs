@@ -24,7 +24,7 @@ function setup({properties = {}, bound = false, busy = false, existingRows = []}
 test('first run creates the sheet and configured business defaults',()=>{
   const s=setup(),result=s.run();
   assert.equal(s.created(),1);assert.equal(s.props.SHEET_ID,'test-sheet');
-  assert.equal(s.props.NOTIFY_EMAIL,'dhimahitalks@gmail.com');
+  assert.equal(s.props.NOTIFY_EMAIL,'akshaybabu1661@gmail.com');
   assert.equal(s.props.ALLOWED_ORIGINS,'https://akshaygroupofcompany.com');
   assert.equal(s.props.MAX_DAILY_INQUIRIES,'200');
   assert.equal(s.rows.length,1);assert.equal(s.rows[0].length,11);

@@ -46,7 +46,7 @@ function setupInquiries() {
     sheet.setColumnWidth(8, 420);
     const defaults = {
       ALLOWED_ORIGINS: 'https://akshaygroupofcompany.com',
-      NOTIFY_EMAIL: 'dhimahitalks@gmail.com',
+      NOTIFY_EMAIL: 'akshaybabu1661@gmail.com',
       MAX_DAILY_INQUIRIES: '200'
     };
     Object.keys(defaults).forEach(key => {

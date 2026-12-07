@@ -9,7 +9,7 @@ Verification completed on 7 December 2026. The business deployed the Google rece
 - `python tests/check_site.py`: both pages have a single H1, unique IDs, valid local links and anchors, image alt text, eight service cards and ten inquiry categories. The former unsaved waitlist success handler is gone.
 - `tests/browser-check.cjs` using installed headless Chrome and Node 25: Home and Contact in **both light and dark themes** at 320, 360, 390, 640, 768, 960, 1024, 1440 and 1920 pixel widths. No horizontal overflow or clipped header controls; navigation and appearance controls have at least 44px height. Input text remains 16px. Also checked a short 844 × 390 landscape layout. No JavaScript runtime exceptions. External Google Fonts were blocked during these checks, so fallback fonts were also exercised.
 - Appearance checks: first visit follows the device setting, device changes update the theme until a manual choice is made, Enter activates the theme button, the manual choice persists across page navigation, accessible labels and browser theme-color metadata update, the toggle works when local storage is blocked, and changing theme preserves entered form values.
-- The real static configuration is checked for WhatsApp `+91 89690 82538` and email `dhimahitalks@gmail.com`. Link destinations are verified; no WhatsApp message or email was sent.
+- The real static configuration is checked for WhatsApp `+91 89690 82538` and email `akshaybabu1661@gmail.com`. Link destinations are verified; no WhatsApp message or email was sent.
 - Configured-receiver browser checks use **test-only** contact details and an endpoint served by the local test server. Verified category/bulk context, WhatsApp URL/greeting, mailto URL, invalid phone rejection, submission lock, rejection of wrong-origin/wrong-reference acknowledgements, retry after receiver error, unchanged request reference, confirmed-success UI, detailed WhatsApp continuation, new reference for edited inquiry, and timeout error retaining entered data. Acknowledgements are simulated; no real inquiry or email was sent.
 - Visually inspected mobile dark Contact, desktop light Contact, and the light services grid. Screenshots from the run are stored outside the published folder in `../.qa/`.
 - Optimized local image copies: logo 8,622 bytes; founder office 42,672 bytes; founder portrait 42,852 bytes. Original assets remain available.
@@ -43,7 +43,7 @@ The public `/exec` URL supplied by the business is stored in `site-config.js`. A
 - Google returned `ok: true` and "Your inquiry has been saved" from its actual Apps Script sandbox origin; the frontend accepted the matching acknowledgement and displayed confirmed success.
 - The post-success WhatsApp continuation was available.
 - An identical native POST using the same reference was acknowledged successfully, exercising the deployed idempotency path. Local receiver tests separately confirm this path does not append a second row or send another notification.
-- Direct Sheet row counts and inbox delivery were not inspected. Check the Sheet for the reference and email at `dhimahitalks@gmail.com`. The labelled test row can be removed after verification.
+- Direct Sheet row counts and inbox delivery were not inspected. Check the Sheet for the reference. That original test predates the contact-email update; its inbox recipient has not been re-verified. The labelled test row can be removed after verification.
 - The machine-readable report is outside the published folder at `../.qa/live-inquiry-result.json`.
 
 ```powershell
@@ -65,3 +65,7 @@ Chrome checks pass at 320, 360, 390, 640, 768, 960, 1024, 1440 and 1920 pixels i
 Static checks validate image dimensions and alt text, unique IDs, one H1, local links, canonical/OG consistency, description lengths, large-image social metadata, JSON-LD parsing, all eight service entries and Contact breadcrumbs. The 1200 x 630 social PNG was rendered from the local SVG source. The 19 receiver/setup tests still pass.
 
 Visually reviewed phone Home, phone menu, dark Contact, desktop Home, service cards and the social preview. No Lighthouse score or real search ranking is claimed. Physical Safari and Firefox testing remains outside the available environment.
+
+## Contact email update
+
+Updated the public configuration, both pages' static email links/text and Organization/ContactPoint structured data, setup default, and regression-check expectations to `akshaybabu1661@gmail.com`. The configuration script has a new cache-version query. Static checks and existing receiver/setup tests pass. The existing Google `NOTIFY_EMAIL` property requires the account owner's update; notifications to the new address are not claimed as verified. No new live test inquiry was sent for this change.

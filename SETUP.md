@@ -4,7 +4,7 @@ The site remains static HTML/CSS/JavaScript; there is no build step. Publish the
 
 ## Current configuration
 
-The business supplied WhatsApp **+91 89690 82538** and the current contact email **dhimahitalks@gmail.com**. Both are configured in `site-config.js`. The supplied Google Apps Script `/exec` URL is configured and Send Inquiry is enabled. Signed-out access and a live form submission now pass: Google acknowledged saving the labelled test inquiry, the success message and WhatsApp continuation appeared, and a retry using the same reference was acknowledged. The test reference is `de8a09a3-8c9f-48c3-8185-2547ce1cc037`. Check the private Sheet and notification inbox for that test; neither was inspected by the development agent. Publish the updated static files to apply this configuration to the public website.
+The business supplied WhatsApp **+91 89690 82538** and the current contact email **akshaybabu1661@gmail.com**. Both are configured in `site-config.js`. The supplied Google Apps Script `/exec` URL is configured and Send Inquiry is enabled. Signed-out access and a live form submission now pass: Google acknowledged saving the labelled test inquiry, the success message and WhatsApp continuation appeared, and a retry using the same reference was acknowledged. The test reference is `de8a09a3-8c9f-48c3-8185-2547ce1cc037`. Check the private Sheet and notification inbox for that test; neither was inspected by the development agent. Publish the updated static files to apply this configuration to the public website.
 
 ## 1. Add verified contact details
 
@@ -20,12 +20,12 @@ Use this path if you have not created the Google Sheet or Apps Script deployment
 4. Select **setupInquiries** in the editor's function menu and click **Run**. Authorize the requested access under the business account. This creates an inquiry spreadsheet, initializes the columns and stores these defaults in Script Properties:
    - `SHEET_ID`: created spreadsheet ID.
    - `ALLOWED_ORIGINS`: `https://akshaygroupofcompany.com`.
-   - `NOTIFY_EMAIL`: `dhimahitalks@gmail.com`.
+   - `NOTIFY_EMAIL`: `akshaybabu1661@gmail.com`.
    - `MAX_DAILY_INQUIRIES`: `200`.
 5. Open the **Execution log** to find the spreadsheet URL. Verify the Sheet's sharing is restricted to appropriate business staff. The helper never publishes the Sheet, changes sharing, or sends a test email. Re-running it reuses the same Sheet and preserves inquiries and explicitly configured settings. If this script is bound to a Sheet, it reuses that Sheet instead of creating another.
 6. Click **Deploy ? New deployment ? Web app**. Select **Execute as: Me** and **Who has access: Anyone**, including visitors who are not signed into Google. Authorize if prompted. Organizational account policy may prevent public access; if so, an administrator must enable it or an alternative receiver must be used.
 7. Copy the deployed URL ending in **`/exec`**. Paste it into `formEndpoint` in [`site-config.js`](site-config.js), or send that public deployment URL to your developer. Do not send passwords, OAuth tokens or your Google login. Never use the editor-only `/dev` URL.
-8. Publish the updated static files and run the live acceptance checks below before advertising the form as working. Verify a real Sheet row, the confirmed-success UI and notification email at `dhimahitalks@gmail.com`. Account setup has not been run or authorized by the development agent.
+8. Publish the updated static files and run the live acceptance checks below before advertising the form as working. Verify a real Sheet row, the confirmed-success UI and notification email at `akshaybabu1661@gmail.com`. Account setup has not been run or authorized by the development agent.
 
 When changing receiver code later, update its deployment to a new version. For staging, use a separate Sheet/deployment and add the exact HTTPS staging origin to `ALLOWED_ORIGINS`.
 
@@ -95,4 +95,8 @@ All eight service descriptions remain static HTML with category-specific inquiry
 
 SEO implementation follows [Google's SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide). Search Console indexing, real traffic, search rankings and field performance must be assessed after publishing; metadata alone does not establish those outcomes.
 
-Frontend stylesheet/script URLs include the release query `v=20261207-ux` so returning browsers receive the updated assets. Change that value when publishing future frontend revisions.
+Shared UI assets use the release query `v=20261207-ux`; the updated contact configuration uses `v=20261207-email`. Increment the relevant query when publishing future revisions so returning visitors receive current files.
+
+## Updating the existing email notification recipient
+
+The current website email and new-project setup default are `akshaybabu1661@gmail.com`. The already deployed Apps Script stores its recipient separately. In that Google project, open **Project Settings ? Script properties**, change **NOTIFY_EMAIL** to **akshaybabu1661@gmail.com**, and save. The receiver reads this property on each submission. Changing `site-config.js` or re-running `setupInquiries` does not overwrite an existing recipient. The development agent has not changed or verified the live Google property.

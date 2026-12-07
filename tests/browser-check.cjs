@@ -109,7 +109,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
           }
           assert.ok(await evaluate(`document.querySelectorAll('[data-whatsapp]:not([hidden])').length>0`));
           assert.match(await evaluate(`document.querySelector('[data-whatsapp]').href`),/^https:\/\/wa.me\/918969082538\?text=/);
-          assert.equal(await evaluate(`document.querySelector('[data-email]').href`),'mailto:dhimahitalks@gmail.com');
+          assert.equal(await evaluate(`document.querySelector('[data-email]').href`),'mailto:akshaybabu1661@gmail.com');
           if(file==='contact.html'){
             assert.equal(await evaluate(`document.querySelector('#submit-inquiry').disabled`),!publicConfig.formEndpoint);
             assert.equal(await evaluate(`getComputedStyle(document.querySelector('.field input')).fontSize`),'16px');
