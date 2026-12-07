@@ -94,3 +94,5 @@ All eight service descriptions remain static HTML with category-specific inquiry
 `images/social-cover.svg` is the editable source for `images/social-cover.png`. To intentionally regenerate the PNG, use `node tests/browser-check.cjs --render-social` with Node 22+ and installed Chrome. The regular browser suite does not regenerate it or submit live inquiries.
 
 SEO implementation follows [Google's SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide). Search Console indexing, real traffic, search rankings and field performance must be assessed after publishing; metadata alone does not establish those outcomes.
+
+Frontend stylesheet/script URLs include the release query `v=20261207-ux` so returning browsers receive the updated assets. Change that value when publishing future frontend revisions.
