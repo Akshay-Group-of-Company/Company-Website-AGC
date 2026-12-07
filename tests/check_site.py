@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import json
@@ -54,6 +54,11 @@ for name, page in pages.items():
         if u.fragment:
             assert u.fragment in pages[target.name].ids, f'{name}: missing anchor {link}'
 assert pages['index.html'].cards == 8
+home = (ROOT/'index.html').read_text(encoding='utf-8')
+assert '<section id="business-vision"' in home
+assert '<details class="business-vision"' not in home
+assert 'vision-plus' not in home
+assert home.count('class="vision-rank-marker"') == 5
 contact = (ROOT/'contact.html').read_text(encoding='utf-8')
 assert contact.count('<option value=') == 11
 assert 'handleNotify' not in (ROOT/'index.html').read_text(encoding='utf-8')

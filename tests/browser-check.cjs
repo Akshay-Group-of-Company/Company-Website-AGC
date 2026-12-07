@@ -114,6 +114,21 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
             assert.equal(await evaluate(`document.querySelector('#submit-inquiry').disabled`),!publicConfig.formEndpoint);
             assert.equal(await evaluate(`getComputedStyle(document.querySelector('.field input')).fontSize`),'16px');
           }
+          if(file==='index.html') {
+            assert.equal(await evaluate(`document.querySelector('#business-vision').tagName`),'SECTION');
+            assert.equal(await evaluate(`document.querySelector('#business-vision summary')`),null);
+            assert.equal(await evaluate(`document.querySelectorAll('.vision-model-card').length`),3);
+            assert.equal(await evaluate(`document.querySelectorAll('.vision-reward').length`),4);
+            if([390,1440].includes(width)) {
+              for(const target of ['business-vision','rewards']) {
+                await evaluate(`window.scrollTo({top:document.querySelector('#${target}').getBoundingClientRect().top+scrollY-document.querySelector('.site-header').offsetHeight-12,behavior:'instant'})`);
+                await sleep(200);
+                const visionShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+                fs.writeFileSync(path.join(artifacts,`${target}-${theme}-${width}.png`),Buffer.from(visionShot.data,'base64'));
+              }
+              await evaluate(`window.scrollTo({top:0,behavior:'instant'})`);
+            }
+          }
           if([320,768,1440,1672].includes(width)){
             await sleep(750);
             const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
@@ -148,13 +163,18 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     assert.equal(await evaluate(`document.querySelector('[data-slide-to="1"]').getAttribute('aria-pressed')`),'true');
     await evaluate(`document.querySelector('.slider-prev').click()`);
     assert.equal(await evaluate(`document.querySelector('[data-slide-to="0"]').getAttribute('aria-pressed')`),'true');
-    await evaluate(`document.querySelector('.business-vision').open=true`);
-    assert.equal(await evaluate(`document.querySelector('#ranks')!==null`),true);
+    assert.equal(await evaluate(`document.querySelector('#business-vision').tagName`),'SECTION');
+    assert.equal(await evaluate(`document.querySelector('#business-vision details, #business-vision summary')`),null);
+    for(const id of ['features','rewards','how','ranks']) {
+      assert.equal(await evaluate(`document.querySelector('#${id}').getBoundingClientRect().height>0`),true);
+      assert.equal(await evaluate(`document.querySelector('#${id}').closest('details')`),null);
+    }
+    assert.equal(await evaluate(`document.querySelectorAll('.vision-rank-list li').length`),5);
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     assert.equal(await evaluate(`getComputedStyle(document.querySelector('.hero-content')).animationName`),'none');
     assert.equal(await evaluate(`getComputedStyle(document.documentElement).scrollBehavior`),'auto');
     await send('Emulation.setEmulatedMedia',{features:[]});
-    console.log('PASS service navigation, focus restoration, manual portraits, preserved vision, reduced motion');
+    console.log('PASS service navigation, focus restoration, manual portraits, fully visible vision chapters, reduced motion');
     await send('Emulation.setScriptExecutionDisabled',{value:true});
     await visit('/contact.html');
     assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);

@@ -58,7 +58,7 @@ The full browser checker serves local files in an isolated Chrome session at the
 
 ## UI and SEO refinement verification
 
-The complete Home and Contact layouts were refined with a compact modal mobile menu, vector hero artwork, a clearer inquiry journey, direct contact cards, a visible FAQ and a native disclosure retaining the original business model. Shared CSS replaced the old inline stylesheet and duplicate overrides. There are no external font or animation-library requests.
+The complete Home and Contact layouts were refined with a compact modal mobile menu, vector hero artwork, a clearer inquiry journey, direct contact cards, a visible FAQ and a visible section retaining the original business model. Shared CSS replaced the old inline stylesheet and duplicate overrides. There are no external font or animation-library requests.
 
 Chrome checks pass at 320, 360, 390, 640, 768, 960, 1024, 1440 and 1920 pixels in both themes. Checks include menu bounds, 44px header controls, opening/closing, Escape, focus restoration, same-page navigation, short landscape overflow, manual founder portraits, reduced motion, no-JavaScript navigation/contact links and blocked local storage. Form success/error/retry behavior is tested using simulated Google acknowledgements, with no new live inquiry sent.
 
@@ -73,3 +73,7 @@ Updated the public configuration, both pages' static email links/text and Organi
 ## Architectural reference update
 
 Checked Home and Contact in light/dark themes from 320px to 1920px, including 1180px/1280px around the new header breakpoint and 1672px matching the supplied reference width. Verified no horizontal overflow, menu bounds and keyboard behavior, direct contact links, reduced motion and the existing simulated submission/error/retry flows. The 1672px desktop and 320px phone compositions were visually inspected. Responsive WebP artwork is illustrative. No Google receiver code or live Sheet permissions were changed.
+
+## Visible business vision redesign
+
+The new business-vision section is rendered as static HTML, without a summary, plus icon or collapsed ancestor. Static and browser checks verify the three model cards, four rewards, visible model/reward/process/rank chapters and five rank stages. Both themes and widths from 320px through 1920px pass the existing responsive/menu/form suite. Phone and desktop vision/rewards screenshots were visually reviewed. Content was retained; no live inquiry or Google receiver change was needed.

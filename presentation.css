@@ -508,3 +508,348 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-content, .hero-visual { animation: none; }
 }
+
+/* Business vision is a continuous, fully visible editorial section. */
+.vision-section {
+  padding: 28px 0 88px;
+}
+.vision-overview {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.vision-intro {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: end;
+  gap: 48px;
+  padding: 44px;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse at 10% 0%, #d4a84712, transparent 65%);
+}
+.vision-intro h2 {
+  font: 500 clamp(2rem, 3.5vw, 3.1rem)/1.15 Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.vision-intro .eyebrow {
+  font-size: .63rem;
+  margin-bottom: 18px;
+}
+.vision-intro-copy > p {
+  font-size: .95rem;
+  line-height: 1.8;
+  max-width: 33ch;
+}
+.vision-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 20px;
+  color: var(--accent);
+  font-size: .65rem;
+}
+.vision-topics span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.vision-topics span::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.vision-chapter {
+  padding: 40px 44px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 110px;
+}
+.vision-chapter:last-child {
+  border-bottom: 0;
+}
+.vision-chapter-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 48px;
+  margin-bottom: 28px;
+}
+.vision-chapter .eyebrow {
+  font-size: .59rem;
+  margin-bottom: 12px;
+}
+.vision-chapter h3 {
+  font: 500 clamp(1.65rem, 2.5vw, 2.25rem)/1.2 Georgia, serif;
+  letter-spacing: -.025em;
+}
+.vision-chapter-heading > p {
+  max-width: 41ch;
+  font-size: .84rem;
+  line-height: 1.8;
+}
+.vision-model-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.vision-model-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #d4a84705, transparent), var(--page-bg);
+  transition: border-color .25s, box-shadow .25s;
+}
+.vision-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.vision-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--accent);
+  background: #d4a84708;
+}
+.vision-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vision-card-index {
+  color: var(--accent);
+  font: italic 1.25rem Georgia, serif;
+}
+.vision-model-card h4, .vision-reward h4, .vision-steps h4 {
+  margin: 0 0 12px;
+  font: 600 1.13rem/1.4 Georgia, serif;
+  letter-spacing: -.01em;
+}
+.vision-model-card p, .vision-reward p, .vision-steps p {
+  font-size: .82rem;
+  line-height: 1.85;
+}
+.vision-rewards {
+  --text: #fff7e9;
+  --muted: #c5cad5;
+  --accent: #ebc170;
+  --line: #edc47333;
+  color: var(--text);
+  background: radial-gradient(ellipse at 90% 0%, #d4a84713, transparent 65%), #101a30;
+}
+.vision-reward-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.vision-reward {
+  padding: 12px 24px 0;
+  border-left: 1px solid var(--line);
+}
+.vision-reward:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.vision-reward:last-child {
+  padding-right: 0;
+}
+.vision-reward .vision-icon {
+  margin-bottom: 20px;
+  border-color: #edc47350;
+}
+.vision-path {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 60px;
+  background: var(--page-bg);
+}
+.vision-path-intro > p {
+  margin-top: 22px;
+  max-width: 36ch;
+  font-size: .85rem;
+  line-height: 1.8;
+}
+.vision-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vision-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 22px;
+  padding-bottom: 28px;
+}
+.vision-steps li:last-child {
+  padding-bottom: 0;
+}
+.vision-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 46px;
+  bottom: 0;
+  left: 22px;
+  width: 1px;
+  background: var(--line);
+}
+.vision-step-index {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--surface);
+  font: italic 1.1rem Georgia, serif;
+}
+.vision-steps h4 {
+  padding-top: 6px;
+  margin-bottom: 8px;
+}
+.vision-rank-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 0;
+  gap: 14px;
+}
+.vision-rank-list li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  min-width: 0;
+}
+.vision-rank-list li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: calc(50% + 35px);
+  width: calc(100% - 56px);
+  height: 1px;
+  background: var(--line);
+}
+.vision-rank-marker {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--page-bg);
+  color: var(--accent);
+  font: italic 1.25rem Georgia, serif;
+}
+.vision-rank-list li:last-child .vision-rank-marker {
+  color: #101a30;
+  background: linear-gradient(135deg, #f3ce7e, #c58b25);
+  border-color: #c58b25;
+  box-shadow: 0 0 0 5px #d4a84716;
+}
+.vision-rank-caption {
+  display: block;
+  color: var(--muted);
+  font-size: .55rem;
+  letter-spacing: .12em;
+  margin-bottom: 7px;
+}
+.vision-rank-list h4 {
+  margin: 0;
+  font: 600 1.12rem/1.3 Georgia, serif;
+}
+.vision-rank-list li:last-child h4 {
+  color: var(--accent);
+}
+.vision-next-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 38px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.vision-next-step p {
+  font-size: .87rem;
+}
+.vision-next-step .btn {
+  font-size: .9rem;
+}
+@media (hover: hover) {
+  .vision-model-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+}
+@media (max-width: 1000px) {
+  .vision-intro { padding: 34px; gap: 30px; }
+  .vision-chapter { padding: 34px; }
+  .vision-model-card { padding: 20px; }
+  .vision-model-card h4 { font-size: 1.05rem; }
+  .vision-reward-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 0; }
+  .vision-reward:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .vision-reward:nth-child(even) { padding-right: 0; }
+  .vision-path { gap: 35px; }
+}
+@media (max-width: 767px) {
+  .vision-section { padding: 0 0 62px; }
+  .vision-intro { grid-template-columns: minmax(0, 1fr); padding: 28px; gap: 22px; }
+  .vision-intro-copy > p { max-width: none; font-size: .88rem; }
+  .vision-topics { margin-top: 15px; }
+  .vision-chapter { padding: 28px; }
+  .vision-chapter-heading { display: block; margin-bottom: 24px; }
+  .vision-chapter-heading > p { max-width: 50ch; margin-top: 16px; }
+  .vision-model-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .vision-card-top { margin-bottom: 18px; }
+  .vision-model-card h4 { font-size: 1.18rem; }
+  .vision-model-card p { font-size: .85rem; }
+  .vision-path { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .vision-path-intro > p { margin-top: 16px; max-width: none; }
+  .vision-rank-list { gap: 8px; }
+  .vision-rank-list h4 { font-size: .96rem; }
+}
+@media (max-width: 540px) {
+  .vision-overview { border-radius: 18px; }
+  .vision-intro, .vision-chapter { padding: 25px 22px; }
+  .vision-intro h2 { font-size: clamp(1.8rem, 7.5vw, 2.4rem); }
+  .vision-intro .eyebrow { margin-bottom: 15px; font-size: .58rem; }
+  .vision-topics { gap: 8px 12px; font-size: .6rem; }
+  .vision-chapter .eyebrow { font-size: .54rem; }
+  .vision-chapter h3 { font-size: 1.75rem; }
+  .vision-model-card { padding: 20px; }
+  .vision-reward { padding: 0 15px; }
+  .vision-reward .vision-icon { margin-bottom: 16px; }
+  .vision-reward h4 { font-size: 1.03rem; }
+  .vision-reward p { font-size: .78rem; }
+  .vision-steps li { grid-template-columns: 40px minmax(0, 1fr); gap: 16px; }
+  .vision-step-index { width: 40px; height: 40px; }
+  .vision-steps li:not(:last-child)::before { top: 40px; left: 19px; }
+  .vision-steps h4 { font-size: 1.04rem; padding-top: 4px; }
+  .vision-rank-list { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 26px; }
+  .vision-rank-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; text-align: left; padding-bottom: 22px; }
+  .vision-rank-list li:last-child { padding-bottom: 0; }
+  .vision-rank-marker { width: 44px; height: 44px; font-size: 1.1rem; }
+  .vision-rank-list li:not(:last-child)::after { top: 44px; bottom: 0; left: 21px; width: 1px; height: auto; }
+  .vision-rank-caption { font-size: .53rem; margin-bottom: 5px; }
+  .vision-rank-list h4 { font-size: 1.15rem; }
+  .vision-next-step { flex-direction: column; align-items: stretch; margin-top: 28px; padding-top: 24px; gap: 18px; }
+  .vision-next-step p { font-size: .83rem; }
+  .vision-next-step .btn { width: 100%; font-size: .85rem; }
+}
