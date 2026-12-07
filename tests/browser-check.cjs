@@ -21,7 +21,7 @@ const server = http.createServer((req,res)=>{
   if(unconfigured && pathname==='/site-config.js'){res.setHeader('Content-Type','text/javascript');res.end('window.AKSHAY_CONFIG='+JSON.stringify({...publicConfig,formEndpoint:''})+';');return;}
   const target = path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));
   if(!target.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
-  try {const data=fs.readFileSync(target);res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp'})[path.extname(target)]||'application/octet-stream');res.end(data)}catch{res.writeHead(404);res.end('Missing')}
+  try {const data=fs.readFileSync(target);res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png'})[path.extname(target)]||'application/octet-stream');res.end(data)}catch{res.writeHead(404);res.end('Missing')}
 });
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
@@ -41,6 +41,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await send('Page.enable');await send('Runtime.enable');await send('Network.enable');
     await send('Network.setBlockedURLs',{urls:['*fonts.googleapis.com*','*fonts.gstatic.com*']});
     const visit=async route=>{await send('Page.navigate',{url:'http://127.0.0.1:8765'+route});for(let i=0;i<50;i++){await sleep(80);if(await evaluate(`document.readyState==='complete' && location.pathname===${JSON.stringify(route.split('?')[0])}`))break;}await sleep(150)};
+    if(process.argv.includes('--render-social')) {
+      await send('Emulation.setDeviceMetricsOverride',{width:1200,height:630,deviceScaleFactor:1,mobile:false});
+      await visit('/images/social-cover.svg');await sleep(300);
+      const cover=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+      fs.writeFileSync(path.join(root,'images/social-cover.png'),Buffer.from(cover.data,'base64'));
+      console.log('Rendered social preview image (1200 x 630).');
+    }
     const setTheme = async theme => {
       if (await evaluate('document.documentElement.dataset.theme') !== theme)
         await evaluate(`document.querySelector('[data-theme-toggle]').click()`);
@@ -75,8 +82,31 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
           const dimensions=await evaluate(`({scroll:document.documentElement.scrollWidth,viewport:innerWidth})`);
           assert.ok(dimensions.scroll<=dimensions.viewport, `${file} ${theme} horizontal overflow at ${width}: ${JSON.stringify(dimensions)}`);
           assert.equal(await evaluate(`document.querySelectorAll('h1').length`),1);
-          const controls=await evaluate(`Array.from(document.querySelectorAll('.site-header nav a, [data-theme-toggle]')).map(e=>{const r=e.getBoundingClientRect();return {label:e.textContent.trim(),left:r.left,right:r.right,height:r.height}})`);
+          const controls=await evaluate(`Array.from(document.querySelectorAll('.desktop-nav a, [data-theme-toggle], .menu-toggle')).filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {label:e.textContent.trim(),left:r.left,right:r.right,height:r.height}})`);
           controls.forEach(r=>{assert.ok(r.left>=0&&r.right<=width,`${file} ${width}px clipped header: ${JSON.stringify(r)}`);assert.ok(r.height>=44,`${file} ${width}px undersized control: ${JSON.stringify(r)}`)});
+          if(width<=960) {
+            await evaluate(`document.querySelector('.menu-toggle').focus();document.querySelector('.menu-toggle').click()`);
+            await sleep(320);
+            assert.equal(await evaluate(`document.querySelector('#mobile-menu').open`),true);
+            assert.equal(await evaluate(`document.querySelector('.menu-toggle').getAttribute('aria-expanded')`),'true');
+            assert.equal(await evaluate(`document.body.classList.contains('menu-open')`),true);
+            assert.equal(await evaluate(`document.activeElement.matches('.menu-close')`),true);
+            const menuSize=await evaluate(`(()=>{const r=document.querySelector('#mobile-menu').getBoundingClientRect();return {left:r.left,right:r.right,height:r.height}})()`);
+            assert.ok(menuSize.left>=0&&menuSize.right<=width,`Menu clipped at ${width}px`);
+            if(width===320 && theme==='light') {
+              const menuShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+              fs.writeFileSync(path.join(artifacts,`${file.replace('.html','')}-menu-${width}.png`),Buffer.from(menuShot.data,'base64'));
+              await evaluate(`const links=document.querySelectorAll('#mobile-menu a');links[links.length-1].focus()`);
+              await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+              await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+              assert.equal(await evaluate(`document.querySelector('#mobile-menu').contains(document.activeElement)`),true);
+            }
+            await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+            await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+            assert.equal(await evaluate(`document.querySelector('#mobile-menu').open`),false);
+            assert.equal(await evaluate(`document.querySelector('.menu-toggle').getAttribute('aria-expanded')`),'false');
+            assert.equal(await evaluate(`document.activeElement.matches('.menu-toggle')`),true);
+          }
           assert.ok(await evaluate(`document.querySelectorAll('[data-whatsapp]:not([hidden])').length>0`));
           assert.match(await evaluate(`document.querySelector('[data-whatsapp]').href`),/^https:\/\/wa.me\/918969082538\?text=/);
           assert.equal(await evaluate(`document.querySelector('[data-email]').href`),'mailto:dhimahitalks@gmail.com');
@@ -85,10 +115,12 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
             assert.equal(await evaluate(`getComputedStyle(document.querySelector('.field input')).fontSize`),'16px');
           }
           if([320,768,1440].includes(width)){
+            await sleep(750);
             const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
             fs.writeFileSync(path.join(artifacts,`${file.replace('.html','')}-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
             if(file==='index.html' && width===1440){
               await evaluate(`window.scrollTo({top:document.querySelector('#services').offsetTop-document.querySelector('.site-header').offsetHeight,behavior:'instant'})`);
+              await sleep(750);
               const serviceShot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
               fs.writeFileSync(path.join(artifacts,`services-${theme}-${width}.png`),Buffer.from(serviceShot.data,'base64'));
               await evaluate(`window.scrollTo({top:0,behavior:'instant'})`);
@@ -102,7 +134,34 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await visit('/index.html');
     assert.equal(await evaluate(`getComputedStyle(document.querySelector('.site-header')).position`),'static');
     assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);
-    console.log('PASS short landscape layout');
+    await evaluate(`document.querySelector('.menu-toggle').click()`);
+    assert.ok(await evaluate(`document.querySelector('#mobile-menu').getBoundingClientRect().height<=innerHeight-20`));
+    await evaluate(`document.querySelector('.menu-close').click()`);
+    console.log('PASS short landscape layout and scrollable menu');
+    await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    await visit('/index.html');
+    await evaluate(`document.querySelector('.menu-toggle').click();document.querySelector('#mobile-menu a[href="index.html#services"]').click()`);
+    assert.equal(await evaluate(`document.querySelector('#mobile-menu').open`),false);
+    assert.equal(await evaluate(`location.hash`),'#services');
+    assert.equal(await evaluate(`document.activeElement.id`),'services');
+    await evaluate(`document.querySelector('.slider-next').click()`);
+    assert.equal(await evaluate(`document.querySelector('[data-slide-to="1"]').getAttribute('aria-pressed')`),'true');
+    await evaluate(`document.querySelector('.slider-prev').click()`);
+    assert.equal(await evaluate(`document.querySelector('[data-slide-to="0"]').getAttribute('aria-pressed')`),'true');
+    await evaluate(`document.querySelector('.business-vision').open=true`);
+    assert.equal(await evaluate(`document.querySelector('#ranks')!==null`),true);
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    assert.equal(await evaluate(`getComputedStyle(document.querySelector('.hero-content')).animationName`),'none');
+    assert.equal(await evaluate(`getComputedStyle(document.documentElement).scrollBehavior`),'auto');
+    await send('Emulation.setEmulatedMedia',{features:[]});
+    console.log('PASS service navigation, focus restoration, manual portraits, preserved vision, reduced motion');
+    await send('Emulation.setScriptExecutionDisabled',{value:true});
+    await visit('/contact.html');
+    assert.equal(await evaluate(`document.documentElement.scrollWidth<=innerWidth`),true);
+    assert.match(await evaluate(`document.querySelector('.channel-card[data-email]').href`),/^mailto:/);
+    assert.equal(await evaluate(`getComputedStyle(document.querySelector('.desktop-nav')).display`),'flex');
+    await send('Emulation.setScriptExecutionDisabled',{value:false});
+    console.log('PASS navigation and direct contact links without JavaScript');
     // Simulate a privacy mode that denies all localStorage access.
     const blockedStorage=await send('Page.addScriptToEvaluateOnNewDocument',{source:`Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError')}});`});
     await visit('/contact.html'); await setTheme('light'); await setTheme('dark');

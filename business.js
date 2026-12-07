@@ -8,13 +8,17 @@
   const greeting = 'Hello Akshay Group of Company, I would like to enquire about your services. Please contact me regarding my requirement.';
   const whatsappUrl = message => `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   document.querySelectorAll('[data-whatsapp]').forEach(link => {
+    link.hidden = !hasWhatsApp;
     if (!hasWhatsApp) return;
     link.href = whatsappUrl(greeting);
     link.target = '_blank'; link.rel = 'noopener noreferrer'; link.hidden = false;
   });
   document.querySelectorAll('[data-email]').forEach(link => {
+    link.hidden = !hasEmail;
     if (!hasEmail) return;
-    link.href = `mailto:${config.email}`; link.textContent = config.email; link.hidden = false;
+    link.href = `mailto:${config.email}`;
+    (link.querySelector('[data-email-label]') || link).textContent = config.email;
+    link.hidden = false;
   });
   const unavailable = document.querySelector('#direct-unavailable');
   if (unavailable) unavailable.hidden = hasEmail || hasWhatsApp;
@@ -48,8 +52,28 @@
     const min = name === 'fullName' ? 2 : 10;
     field(name).setCustomValidity(field(name).value.trim().length >= min ? '' : `Please enter at least ${min} characters.`);
   }));
+  // Match native validation with persistent, accessible inline feedback.
+  form.querySelectorAll('.field input, .field select, .field textarea').forEach(input => {
+    const error = document.createElement('p');
+    error.id = `${input.id}-error`; error.className = 'field-error'; error.hidden = true;
+    input.parentElement.append(error);
+    const describedBy = input.getAttribute('aria-describedby') || '';
+    input.setAttribute('aria-describedby', `${describedBy} ${error.id}`.trim());
+    const showError = () => {
+      const invalid = !input.validity.valid;
+      input.setAttribute('aria-invalid', String(invalid));
+      error.textContent = invalid ? input.validationMessage : '';
+      error.hidden = !invalid;
+    };
+    input.addEventListener('invalid', showError);
+    input.addEventListener('blur', () => { if (input.value || input.getAttribute('aria-invalid') === 'true') showError(); });
+    input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') showError(); });
+  });
+  const counter = document.querySelector('#message-count');
+  const updateCount = () => { if (counter) counter.textContent = `${field('message').value.length.toLocaleString('en-IN')} / 5,000 characters`; };
+  field('message').addEventListener('input', updateCount); updateCount();
   const payload = () => JSON.stringify(['fullName','phone','email','company','category','message'].map(name => field(name).value.trim()));
-  function release() { busy = false; button.disabled = !endpointReady; button.textContent = 'Send Inquiry ↗'; }
+  function release() { busy = false; form.setAttribute('aria-busy', 'false'); button.disabled = !endpointReady; button.textContent = 'Send Inquiry ↗'; }
   form.addEventListener('input', () => {
     if (completed) { completed = false; continuation.hidden = true; release(); result.textContent = ''; }
   });
@@ -64,7 +88,7 @@
     // Keep the same ID on an unchanged retry: a timed-out request may already be saved.
     if (current !== lastPayload) { requestId = crypto.randomUUID(); lastPayload = current; }
     field('requestId').value = requestId;
-    busy = true; button.disabled = true; button.textContent = 'Sending your inquiry…'; continuation.hidden = true;
+    busy = true; form.setAttribute('aria-busy', 'true'); button.disabled = true; button.textContent = 'Sending your inquiry…'; continuation.hidden = true;
     result.dataset.state = ''; result.textContent = 'Please wait while we confirm your inquiry has been saved.';
     timer = setTimeout(() => {
       release(); report('We could not confirm receipt. Your details are still here. Retry without changing them to avoid a duplicate, or contact us directly.', 'error');
@@ -78,7 +102,7 @@
     if (!data || data.type !== 'akshay-inquiry-result' || !requestId || data.requestId !== requestId || payload() !== lastPayload) return;
     clearTimeout(timer);
     if (data.ok === true) {
-      busy = false; completed = true; button.disabled = true; button.textContent = 'Inquiry received ✓';
+      busy = false; completed = true; form.setAttribute('aria-busy', 'false'); button.disabled = true; button.textContent = 'Inquiry received ✓';
       report(`Thank you! Your inquiry has been saved. Reference: ${requestId}. Our team will contact you about your requirement.`, 'success');
       if (hasWhatsApp) {
         const label = field('category').selectedOptions[0].textContent;

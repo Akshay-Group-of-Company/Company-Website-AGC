@@ -70,13 +70,27 @@ Restrict the Sheet and script to staff who need lead access. Set a retention per
 ## Files
 
 - Modified: `index.html` (services, navigation, partner CTAs, SEO and truthful waitlist replacement).
-- Added: `contact.html`, `business.css`, `business.js`, `theme.css`, `theme.js`, `site-config.js`, `inquiry-categories.json`, `robots.txt`, `sitemap.xml`.
+- Added: `contact.html`, `business.css`, `business.js`, `theme.css`, `theme.js`, `site.js`, `site-config.js`, `inquiry-categories.json`, `robots.txt`, `sitemap.xml`.
 - Integration: `integration/Code.gs`, `integration/appsscript.json` and this setup guide. The receiver includes the `setupInquiries` editor helper.
 - Checks: `tests/integration.test.cjs`, `tests/setup.test.cjs`, `tests/check_site.py`, and `tests/browser-check.cjs` (Chrome, Node 22+). The standard browser suite uses simulated acknowledgements and does not send live inquiries. `tests/live-integration-check.cjs` checks signed-out access; pass `--submit-test` only to deliberately send a labelled test inquiry and repeat its reference once.
 - Added optimized WebP logo and founder images; original images and CNAME remain in place.
 
-## Appearance and device layouts
+## Appearance, navigation and device layouts
 
-The header theme button switches between light and dark on both pages. On the first visit it follows the device appearance. A manual choice is saved in browser local storage under `akshay-theme`, shared across these pages, and synchronized across open tabs. Clear that key to follow the device again. If storage is blocked, the button still works for the current page. `theme.js` runs in the head before rendering to avoid a flash of the opposite theme; no library or build step is required. `theme.css` defines the two palettes and shared responsive refinements.
+The header has a compact native modal menu at widths up to 960px. It supports keyboard focus, Escape, backdrop dismissal, same-page service navigation and focus restoration. Browsers without native dialog support, or with JavaScript disabled, retain visible header links. Direct WhatsApp/email links are available in static HTML as well as enhanced from `site-config.js`.
 
-The header rearranges on tablets and phones, the form becomes a single column below 768px, and narrow phones retain a 44px theme button. Short landscape screens use a non-sticky header to leave more room for content. Input text stays at 16px and floating WhatsApp respects device safe areas.
+The theme button switches between light and dark. On the first visit it follows the device appearance. A manual choice is saved under `akshay-theme` in local storage, shared across pages and synchronized across tabs. Clear that key to follow the device again. If storage is blocked, the toggle still works for the current page. `theme.js` runs before rendering to avoid a flash of the opposite theme.
+
+`business.css` contains the shared layout and components; `theme.css` contains semantic color palettes. `site.js` handles navigation, progressive scroll reveals, the back-to-top button and manual/swipe portrait controls. There is no timed carousel. Reduced-motion settings disable animations and smooth scrolling. System fonts avoid external font requests. Founder images have dimensions to reserve layout space and load lazily.
+
+The service grid uses three columns on large screens, two on tablets and one on phones. Below 960px the contact form and supporting content stack; below 600px form fields stack. Inputs remain 16px to prevent unwanted mobile zoom. The floating WhatsApp control becomes an icon on small screens and respects device safe areas.
+
+## Technical SEO
+
+Both pages include unique titles/descriptions, one H1, canonical URLs, locale metadata, Open Graph and Twitter large-image tags, and a 1200 x 630 branded social preview. Structured data links the Organization, WebSite, service OfferCatalog and page; Contact adds breadcrumb data. Only supplied business information is used. A LocalBusiness rich-result claim, street address, ratings, opening hours and service guarantees have not been invented.
+
+All eight service descriptions remain static HTML with category-specific inquiry links. A visible FAQ answers common inquiry questions. The original business-model content remains available in a native disclosure. The sitemap lists the two canonical pages. `robots.txt` excludes development support folders; this is indexing guidance, not access control. `.nojekyll` serves this static project without template processing on GitHub Pages.
+
+`images/social-cover.svg` is the editable source for `images/social-cover.png`. To intentionally regenerate the PNG, use `node tests/browser-check.cjs --render-social` with Node 22+ and installed Chrome. The regular browser suite does not regenerate it or submit live inquiries.
+
+SEO implementation follows [Google's SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide). Search Console indexing, real traffic, search rankings and field performance must be assessed after publishing; metadata alone does not establish those outcomes.

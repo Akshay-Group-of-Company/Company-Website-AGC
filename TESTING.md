@@ -55,3 +55,13 @@ node tests/live-integration-check.cjs --submit-test
 ```
 
 The full browser checker serves local files in an isolated Chrome session at the expected website origin. This does not publish files or change DNS/the public website. The `/macros/library/` link is not used by the website. No further test inquiries are needed for this verified deployment unless code or configuration changes.
+
+## UI and SEO refinement verification
+
+The complete Home and Contact layouts were refined with a compact modal mobile menu, vector hero artwork, a clearer inquiry journey, direct contact cards, a visible FAQ and a native disclosure retaining the original business model. Shared CSS replaced the old inline stylesheet and duplicate overrides. There are no external font or animation-library requests.
+
+Chrome checks pass at 320, 360, 390, 640, 768, 960, 1024, 1440 and 1920 pixels in both themes. Checks include menu bounds, 44px header controls, opening/closing, Escape, focus restoration, same-page navigation, short landscape overflow, manual founder portraits, reduced motion, no-JavaScript navigation/contact links and blocked local storage. Form success/error/retry behavior is tested using simulated Google acknowledgements, with no new live inquiry sent.
+
+Static checks validate image dimensions and alt text, unique IDs, one H1, local links, canonical/OG consistency, description lengths, large-image social metadata, JSON-LD parsing, all eight service entries and Contact breadcrumbs. The 1200 x 630 social PNG was rendered from the local SVG source. The 19 receiver/setup tests still pass.
+
+Visually reviewed phone Home, phone menu, dark Contact, desktop Home, service cards and the social preview. No Lighthouse score or real search ranking is claimed. Physical Safari and Firefox testing remains outside the available environment.
