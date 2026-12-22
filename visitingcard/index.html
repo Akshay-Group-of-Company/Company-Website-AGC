@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/visitingcard/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshay Group of Company — Visiting Card Preview</title>
+<style>
+  @font-face { font-family: "InterUI"; src: url("fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "InterUI"; src: url("fonts/Inter-Medium.ttf") format("truetype"); font-weight: 500; }
+  @font-face { font-family: "InterUI"; src: url("fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; }
+  :root {
+    --bg: #E9E7E2; --panel: #F6F5F1; --ink: #262523; --muted: #6E6A63; --line: #D3CFC6; --accent: #94713D;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 400 13px/1.45 "InterUI", system-ui, sans-serif; }
+  header {
+    position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding: 12px 24px;
+  }
+  header h1 { font-size: 13px; font-weight: 600; letter-spacing: .02em; margin: 0 12px 0 0; }
+  header h1 span { color: var(--muted); font-weight: 400; }
+  .group { display: flex; align-items: center; gap: 8px; }
+  .group > label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+  .seg button {
+    font: inherit; border: 0; background: transparent; color: var(--ink); padding: 5px 11px; cursor: pointer;
+    border-right: 1px solid var(--line);
+  }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .seg button:disabled { color: #B5B1A9; cursor: default; }
+  .group > label.check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--ink); }
+  .legend[hidden] { display: none; }
+  main { padding: 40px 24px 24px; }
+  .stage { display: grid; gap: 40px 48px; justify-content: center; align-items: start; }
+  .stage.cols-2 { grid-template-columns: repeat(2, max-content); }
+  .card-wrap figure { margin: 0; }
+  .card-wrap figcaption { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  /* Card viewport: shows the trim (90x54) or full artboard (96x60) at --u px per mm. */
+  .card { position: relative; overflow: hidden; outline: 1px solid rgba(0,0,0,.08); }
+  .card img, .card svg.guides { position: absolute; left: 0; top: 0; display: block; }
+  .card svg.guides { pointer-events: none; }
+  .legend { display: flex; gap: 18px; justify-content: center; margin-top: 28px; color: var(--muted); font-size: 11px; }
+  .legend i { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 6px; }
+  .calib { display: none; margin: 0 auto 30px; max-width: 560px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .calib.on { display: block; }
+  .calib .bar { height: 10px; background: var(--ink); margin: 10px 0 6px; }
+  .calib input[type=range] { width: 100%; }
+  section.downloads { max-width: 1100px; margin: 56px auto 40px; padding: 0 24px; }
+  section.downloads h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; margin: 0 0 14px; }
+  .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .dl { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .dl h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+  .dl a { display: block; color: var(--ink); text-decoration: none; padding: 2px 0; }
+  .dl a:hover { color: var(--accent); text-decoration: underline; }
+  .dl small { color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: 11px; padding: 10px 0 40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Akshay Group of Company <span>· Visiting card preview</span></h1>
+  <div class="group"><label>View</label>
+    <div class="seg" id="view">
+      <button data-v="single" aria-pressed="true">Single</button>
+      <button data-v="pair">Front + back</button>
+      <button data-v="all">All four</button>
+    </div>
+  </div>
+  <div class="group"><label>Theme</label>
+    <div class="seg" id="theme">
+      <button data-v="dark" aria-pressed="true">Dark</button>
+      <button data-v="light">Light</button>
+    </div>
+  </div>
+  <div class="group"><label>Side</label>
+    <div class="seg" id="side">
+      <button data-v="front" aria-pressed="true">Front</button>
+      <button data-v="back">Back</button>
+    </div>
+  </div>
+  <div class="group"><label>Scale</label>
+    <div class="seg" id="scale">
+      <button data-v="actual">Actual size</button>
+      <button data-v="fit" aria-pressed="true">Enlarged</button>
+    </div>
+  </div>
+  <div class="group">
+    <label class="check"><input type="checkbox" id="bleed"> Show bleed</label>
+    <label class="check"><input type="checkbox" id="guides"> Trim &amp; safe guides</label>
+  </div>
+</header>
+
+<main>
+  <div class="calib" id="calib">
+    <div>Actual-size calibration: hold a ruler to your screen and drag until the bar measures exactly <b>50 mm</b>.</div>
+    <div class="bar" id="calibBar"></div>
+    <input type="range" id="calibRange" min="2.5" max="7" step="0.01">
+    <small id="calibOut"></small>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="legend" id="legend" hidden>
+    <span><i style="border-top:1px solid #FF00FF"></i>Trim 90 × 54 mm</span>
+    <span><i style="border-top:1px dashed #00AEEF"></i>Safe area (4 mm)</span>
+    <span><i style="border-top:6px solid rgba(255,0,255,.18)"></i>Bleed 3 mm (cut off)</span>
+  </div>
+</main>
+
+<section class="downloads">
+  <h2>Exported files</h2>
+  <div class="dl-grid" id="downloads"></div>
+</section>
+<footer>Preview controls are not part of the artwork. Exports contain no guides, mockup effects or shadows.</footer>
+
+<script>
+const ART = { w: 96, h: 60, bleed: 3, safe: 4 };
+const NAMES = { dark: "Dark", light: "Light", front: "Front", back: "Back" };
+const state = Object.assign({ view: "single", theme: "dark", side: "front", scale: "fit", bleed: false, guides: false,
+  pxPerMm: 96 / 25.4 }, JSON.parse(localStorage.getItem("akshay-card-preview") || "{}"));
+
+// URL overrides, e.g. index.html?view=all&guides=1&bleed=1&scale=actual
+for (const [k, v] of new URLSearchParams(location.search)) {
+  if (k in state) state[k] = (k === "bleed" || k === "guides") ? v === "1" : (k === "pxPerMm" ? +v : v);
+}
+const src = (t, s) => `files/${t}/svg/${t}-${s}-outlined.svg`;
+
+function guidesSVG() {
+  const { w, h, bleed: b, safe: m } = ART;
+  return `<svg class="guides" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <path fill="rgba(255,0,255,.18)" fill-rule="evenodd" d="M0 0H${w}V${h}H0Z M${b} ${b}V${h - b}H${w - b}V${b}Z"/>
+    <rect x="${b}" y="${b}" width="${w - 2 * b}" height="${h - 2 * b}" fill="none" stroke="#FF00FF" stroke-width="0.12"/>
+    <rect x="${b + m}" y="${b + m}" width="${w - 2 * b - 2 * m}" height="${h - 2 * b - 2 * m}" fill="none"
+          stroke="#00AEEF" stroke-width="0.12" stroke-dasharray="0.8 0.5"/></svg>`;
+}
+
+function cardsToShow() {
+  if (state.view === "all") return [["dark", "front"], ["dark", "back"], ["light", "front"], ["light", "back"]];
+  if (state.view === "pair") return [[state.theme, "front"], [state.theme, "back"]];
+  return [[state.theme, state.side]];
+}
+
+function unit(cols) {
+  if (state.scale === "actual") return state.pxPerMm;
+  const avail = Math.min(document.documentElement.clientWidth - 48, 1500);
+  const cardMm = state.bleed ? ART.w : ART.w - 2 * ART.bleed;
+  const per = (avail - (cols - 1) * 48) / cols / cardMm;
+  return Math.max(2, Math.min(per, state.view === "single" ? 11 : 8));
+}
+
+function render() {
+  const items = cardsToShow();
+  const cols = items.length > 1 ? 2 : 1;
+  const u = unit(cols);
+  const stage = document.getElementById("stage");
+  stage.className = "stage" + (cols === 2 ? " cols-2" : "");
+  const off = state.bleed ? 0 : ART.bleed;
+  const vw = (ART.w - 2 * off) * u, vh = (ART.h - 2 * off) * u;
+  stage.innerHTML = items.map(([t, s]) => `
+    <div class="card-wrap"><figure>
+      <figcaption>${NAMES[t]} theme · ${NAMES[s]}${state.bleed ? " · 96 × 60 mm with bleed" : " · 90 × 54 mm"}</figcaption>
+      <div class="card" style="width:${vw}px;height:${vh}px">
+        <img src="${src(t, s)}" alt="${NAMES[t]} theme ${s} of the Akshay Group of Company visiting card"
+             style="width:${ART.w * u}px;height:${ART.h * u}px;left:${-off * u}px;top:${-off * u}px">
+        ${state.guides ? `<div style="position:absolute;left:${-off * u}px;top:${-off * u}px;width:${ART.w * u}px;height:${ART.h * u}px">${guidesSVG()}</div>` : ""}
+      </div></figure></div>`).join("");
+  stage.querySelectorAll("svg.guides").forEach(g => { g.style.width = "100%"; g.style.height = "100%"; });
+  document.getElementById("legend").hidden = !state.guides;
+  document.getElementById("calib").classList.toggle("on", state.scale === "actual");
+  for (const id of ["view", "theme", "side", "scale"]) {
+    document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === state[id])));
+  }
+  document.querySelectorAll("#theme button").forEach(b => b.disabled = state.view === "all");
+  document.querySelectorAll("#side button").forEach(b => b.disabled = state.view !== "single");
+  document.getElementById("bleed").checked = state.bleed;
+  document.getElementById("guides").checked = state.guides;
+  const r = document.getElementById("calibRange");
+  r.value = state.pxPerMm;
+  document.getElementById("calibBar").style.width = 50 * state.pxPerMm + "px";
+  document.getElementById("calibOut").textContent = `${state.pxPerMm.toFixed(2)} px per mm (default 3.78 assumes a 96 dpi CSS display)`;
+  localStorage.setItem("akshay-card-preview", JSON.stringify(state));
+}
+
+for (const id of ["view", "theme", "side", "scale"]) {
+  document.getElementById(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    state[id] = b.dataset.v; render();
+  });
+}
+document.getElementById("bleed").addEventListener("change", e => { state.bleed = e.target.checked; render(); });
+document.getElementById("guides").addEventListener("change", e => { state.guides = e.target.checked; render(); });
+document.getElementById("calibRange").addEventListener("input", e => { state.pxPerMm = +e.target.value; render(); });
+addEventListener("resize", () => state.scale === "fit" && render());
+
+// Downloads
+const dl = [];
+for (const t of ["dark", "light"]) {
+  const links = [];
+  for (const s of ["front", "back"]) {
+    const n = `${t}-${s}`;
+    links.push(`<small>${NAMES[s]}</small>`,
+      `<a href="files/${t}/pdf/${n}-bleed.pdf">PDF · print-ready, 3 mm bleed</a>`,
+      `<a href="files/${t}/pdf/${n}-trim.pdf">PDF · trimmed 90 × 54 mm</a>`,
+      `<a href="files/${t}/png/${n}-bleed-300dpi.png">PNG · 300 dpi (bleed)</a>`,
+      `<a href="files/${t}/png/${n}-bleed-600dpi.png">PNG · 600 dpi (bleed)</a>`,
+      `<a href="files/${t}/png/${n}-trim-600dpi.png">PNG · 600 dpi (trimmed)</a>`,
+      `<a href="files/${t}/svg/${n}-portable.svg">SVG · portable (live text)</a>`,
+      `<a href="files/${t}/svg/${n}-outlined.svg">SVG · text outlined</a>`,
+      `<a href="files/foil/${n}-foil-mask.pdf">Foil mask · PDF</a>`);
+  }
+  dl.push(`<div class="dl"><h3>${NAMES[t]} theme</h3>
+    <a href="files/${t}/pdf/${t}-front-back-bleed.pdf"><b>2-page PDF · with bleed</b></a>
+    <a href="files/${t}/pdf/${t}-front-back-trim.pdf">2-page PDF · trimmed</a>${links.join("")}</div>`);
+}
+dl.push(`<div class="dl"><h3>Documentation</h3>
+  <a href="files/comparison/all-designs-comparison.png">Comparison sheet (PNG)</a>
+  <a href="files/PRINT-SPECIFICATIONS.txt">Print specifications</a></div>`);
+document.getElementById("downloads").innerHTML = dl.join("");
+render();
+</script>
+</body>
+</html>

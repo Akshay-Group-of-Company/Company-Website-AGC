@@ -1,0 +1,96 @@
+# Print specifications — Akshay Group of Company visiting card
+
+## Format
+
+| Item | Value |
+|---|---|
+| Finished (trim) size | 90 × 54 mm, landscape |
+| Bleed | 3 mm on all sides |
+| Artwork size with bleed | 96 × 60 mm |
+| Safe area | 4 mm inside trim (82 × 46 mm). All text and icons are inside it; the minimum of 3 mm is also met |
+| Sides | 2 (front + back) per theme |
+| Themes | Dark and Light (print one or both as separate jobs) |
+
+## Files to send to the printer
+
+| Purpose | File |
+|---|---|
+| **Press file (recommended)** | `exports/<theme>/pdf/<theme>-front-back-bleed.pdf`. Page 1 is the front, page 2 the back. MediaBox = BleedBox = 96 × 60 mm, TrimBox = 90 × 54 mm |
+| Single sides with bleed | `exports/<theme>/pdf/<theme>-<side>-bleed.pdf` |
+| Trimmed (no bleed) PDFs, for proofing and digital use | `exports/<theme>/pdf/*-trim.pdf` (90 × 54 mm) |
+| Foil plates (optional) | `exports/foil/<theme>-<side>-foil-mask.pdf` / `.svg` |
+| Raster versions | `exports/<theme>/png/*-{bleed,trim}-{300,600}dpi.png` |
+
+The PDFs contain no crop marks. Most printers add their own; ask for them if needed.
+
+## Colour: read this before printing
+
+* **The PDFs are RGB (sRGB), not CMYK.** No Ghostscript, Acrobat or ICC-based CMYK conversion was available in the build environment. The files are **not** PDF/X-1a or PDF/X-4 validated, and no such claim is made.
+* Ask the printer to convert with their press profile (for example ISO Coated v2 / FOGRA39, or the profile of their local press) and to supply a **hard proof** before the run.
+* Colour notes for the conversion:
+  * **Dark theme background `#141414`:** a large solid area. Ask for a **rich black** (a typical build is C 60 / M 40 / Y 40 / K 100, adjusted to the printer's total ink limit). A plain K-only black will look grey and flat.
+  * **Reversed light text on the dark theme:** the tagline (5.2 pt) and the contact labels (5.1 pt) are knocked out of the background. Ask the printer to keep the rich-black build modest around small type, or to trap it, so misregistration doesn't fill the counters. If the press is known to register poorly, increase `tagline` and `contactLabel` sizes in `src/design-tokens.json` and rebuild.
+  * **Champagne gold `#C4A46A` / antique gold `#94713D`:** printed in CMYK these are flat, non-metallic tones, as intended. For a metallic finish use the foil plates (below) rather than a simulated gradient.
+* RGB reference values (all flat colours):
+
+| Token | Dark theme | Light theme |
+|---|---|---|
+| Background | `#141414` | `#FAF9F6` |
+| Secondary background | `#1C1C1C` (reserved) | `#F0EDE6` (portrait panel) |
+| Gold (primary accent) | `#C4A46A` | `#94713D` |
+| Gold (secondary accent) | — | `#C4A46A` (rules) |
+| Primary text | `#F5F3EE` | `#202020` |
+| Secondary text | `#B8B8B8` | `#626262` |
+| Dividers | `#8D754B` | `#D8C9AC` |
+
+## Optional hot-foil / gold-foil finish
+
+`exports/foil/` contains one vector plate per design: 100% black artwork on a white sheet, in exact register with the 96 × 60 mm artboard (same bleed origin).
+
+| Design | Foil elements |
+|---|---|
+| Dark front | "AKSHAY" wordmark, short rule |
+| Dark back | "Founder & Director", "BUSINESS VERTICALS", column divider, name rule |
+| Light front | "GROUP OF COMPANY", "Together for a Better Tomorrow", short rule |
+| Light back | "Founder & Director", "BUSINESS VERTICALS", column divider, name rule |
+
+Foil notes:
+
+* Rules and dividers are 0.25 mm wide. That is close to the minimum for most foil dies, so confirm with the printer and thicken them via `strokes` in the design tokens if needed.
+* The foil elements are also printed in CMYK on the main plates. For foil-only, ask the printer to knock out the CMYK underneath, or set those elements to the background colour in the build.
+
+## Images
+
+| Asset | Pixels | Size on card | Effective resolution |
+|---|---|---|---|
+| Founder photograph (original, unaltered) | 800 × 800 | 52 mm (dark front), 48 mm (light front) | 391 ppi / 423 ppi |
+| Company logo (original, unaltered) | 200 × 200 | 14 mm | 363 ppi |
+
+Both meet 300 ppi at the size used. **Logo limitation:** the supplied logo is only 200 px and visibly compressed. Fine details such as the small tagline inside the badge are soft at any print size. The logo was **not** redrawn or upscaled. For the best result, replace `assets/original/company-logo.png` with an original vector (AI/EPS/SVG/PDF) or a ≥ 1000 px master and run `python scripts/build_all.py`.
+
+Image treatment (non-destructive):
+
+* The light theme uses the original files directly, cropped only by a clipping rectangle. The logo's dark badge background is kept as a defined tile.
+* The dark theme uses copies in `assets/processed/` whose RGB pixels are **byte-identical** to the originals (this is verified by the script). They add only an alpha channel:
+  * the portrait: a soft left and top fade into the background;
+  * the logo: a 5 px feather on its own black border (the logo artwork starts at 6 px).
+
+## Typography
+
+| Use | Face | Size |
+|---|---|---|
+| Wordmark "AKSHAY" | Cormorant Garamond SemiBold, +0.06 em | 35.7 pt |
+| "GROUP OF COMPANY" | Inter Medium, tracked to the wordmark width | 7.2 pt |
+| Tagline | Inter Medium, +0.01 em | 5.2 pt |
+| "Together for a Better Tomorrow" | Cormorant Garamond Medium Italic | 9.8 pt |
+| "AKSHAY KUMAR" | Cormorant Garamond SemiBold, +0.045 em | 14.5 pt |
+| Role | Inter Medium | 6.2 pt |
+| Contact values / labels | Inter Medium / Regular | 6.8 pt / 5.1 pt |
+| Verticals heading / items | Inter SemiBold +0.16 em / Inter Regular | 5.5 pt / 6.7 pt |
+
+Both families are SIL Open Font License (licences in `assets/fonts/`). Print PDFs and `*-outlined.svg` have all text converted to vector outlines, so no fonts are needed at the printer.
+
+## Recommended stock and finish
+
+* 350–400 gsm uncoated or matt-coated board. Dark theme: a soft-touch matt laminate suits the large black area.
+* Cut tolerance: ±0.5 mm is covered by the 3 mm bleed and the 4 mm safe area.
