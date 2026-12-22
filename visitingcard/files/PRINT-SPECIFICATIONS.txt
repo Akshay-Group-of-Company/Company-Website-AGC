@@ -50,14 +50,25 @@ The PDFs contain no crop marks. Most printers add their own; ask for them if nee
 | Design | Foil elements |
 |---|---|
 | Dark front | "AKSHAY" wordmark, short rule |
-| Dark back | "Founder & Director", "BUSINESS VERTICALS", column divider, name rule |
+| Dark back | "Founder & Director", "SCAN TO VISIT", column divider, name rule |
 | Light front | "GROUP OF COMPANY", "Together for a Better Tomorrow", short rule |
-| Light back | "Founder & Director", "BUSINESS VERTICALS", column divider, name rule |
+| Light back | "Founder & Director", "SCAN TO VISIT", column divider, name rule |
 
 Foil notes:
 
 * Rules and dividers are 0.25 mm wide. That is close to the minimum for most foil dies, so confirm with the printer and thicken them via `strokes` in the design tokens if needed.
 * The foil elements are also printed in CMYK on the main plates. For foil-only, ask the printer to knock out the CMYK underneath, or set those elements to the background colour in the build.
+
+## Website QR code (back)
+
+| Item | Value |
+|---|---|
+| Content | `https://akshaygroupofcompany.com` |
+| Symbol | QR version 3, error correction Q (25%), 29 x 29 modules |
+| Size | 28 x 28 mm tile incl. 4-module quiet zone; module 0.76 mm |
+| Colour | Dark theme: `#141414` on `#F5F3EE` tile. Light theme: `#202020` on white tile with `#D8C9AC` 0.25 mm border |
+
+Do not foil, emboss or recolour the QR modules. Scan-test the hard proof with a phone before the run.
 
 ## Images
 
@@ -86,7 +97,7 @@ Image treatment (non-destructive):
 | "AKSHAY KUMAR" | Cormorant Garamond SemiBold, +0.045 em | 14.5 pt |
 | Role | Inter Medium | 6.2 pt |
 | Contact values / labels | Inter Medium / Regular | 6.8 pt / 5.1 pt |
-| Verticals heading / items | Inter SemiBold +0.16 em / Inter Regular | 5.5 pt / 6.7 pt |
+| "SCAN TO VISIT" heading | Inter SemiBold +0.16 em | 5.5 pt |
 
 Both families are SIL Open Font License (licences in `assets/fonts/`). Print PDFs and `*-outlined.svg` have all text converted to vector outlines, so no fonts are needed at the printer.
 
